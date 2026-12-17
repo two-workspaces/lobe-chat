@@ -38,6 +38,7 @@ Notes and limits:
 - `JWKS_KEY` is generated on first boot into the `/data` volume. Set the variable explicitly if you want to bring your own.
 - Give the `lobehub` service at least 1 GB of RAM; Postgres is happy with 512 MB for small teams.
 - Upgrading from 2.3.6 or earlier: MCP servers you added as plugins are kept, but from 2.3.7 they are edited as connectors. In the Skills settings, click **Upgrade** on each legacy MCP entry; its connection and credentials carry over. If an upgrade fails, the old entry stays and you can add the server again as a custom connector. The 2.3.7 database migrations rewrite the `topics` table once on the first boot, so large installs should upgrade at a quiet time.
+- Template updates move the `lobehub` service only; the `postgres` service keeps the ParadeDB image it was deployed with. To take a newer ParadeDB 0.27.x, change the `postgres` service's image tag (this template pins `paradedb/paradedb:0.27.2-pg17`), deploy, then run `ALTER EXTENSION pg_search UPDATE;` in the database. Search works before that statement too; it only records the new extension version.
 - Full-text search uses `pg_search` inside Postgres; no Elasticsearch needed. Redis and SearXNG are optional upstream extras and not included; add `REDIS_URL` / `SEARXNG_URL` if you deploy them.
 
 ## Why Deploy Lobe Chat on Railway?
